@@ -20,6 +20,8 @@ export class LoginPage extends BasePage {
   readonly passwordInput: Locator;
   readonly submitButton: Locator;
   readonly rememberMeCheckbox: Locator;
+  /** Mensaje de credenciales inválidas, bajo el botón de ingreso. */
+  readonly errorMessage: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -30,6 +32,7 @@ export class LoginPage extends BasePage {
       name: /iniciar sesi[óo]n|log ?in|sign ?in|entrar/i,
     });
     this.rememberMeCheckbox = page.getByRole('checkbox');
+    this.errorMessage = page.locator('span.ark-error-login-container');
   }
 
   async waitUntilReady(): Promise<void> {
@@ -57,5 +60,11 @@ export class LoginPage extends BasePage {
     await this.fillCredentials(username, password);
     await this.submit();
     await this.page.waitForURL((url) => !url.pathname.startsWith('/login'));
+  }
+
+  /** Intento de ingreso que se espera rechazado: completa, envía y no navega. */
+  async loginExpectingFailure(username: string, password: string): Promise<void> {
+    await this.fillCredentials(username, password);
+    await this.submit();
   }
 }
