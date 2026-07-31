@@ -1,6 +1,7 @@
 import { config as loadDotenv } from 'dotenv';
 
-loadDotenv();
+// `quiet` evita el banner promocional de dotenv en la salida de la suite.
+loadDotenv({ quiet: true });
 
 /**
  * Lee una variable de entorno obligatoria y falla temprano con un mensaje accionable.

@@ -39,9 +39,22 @@ export default defineConfig({
   },
 
   projects: [
+    // Autentica una vez por corrida y deja la sesión en disco.
     {
-      name: 'chromium',
+      name: 'setup',
+      testMatch: /.*\.setup\.ts/,
       use: { ...devices['Desktop Chrome'] },
+    },
+    // Suite E2E: arranca ya autenticada. Los casos que necesiten sesión limpia
+    // (p. ej. CP-01) lo declaran con `test.use({ storageState: ... })`.
+    {
+      name: 'e2e',
+      testIgnore: /.*\.setup\.ts/,
+      dependencies: ['setup'],
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: env.storageStatePath,
+      },
     },
   ],
 });
