@@ -1,6 +1,8 @@
 import { test as base } from '@playwright/test';
 
+import { AppShell } from '@pages/app-shell.page';
 import { LoginPage } from '@pages/login.page';
+import { MultimediaPage } from '@pages/multimedia.page';
 
 /**
  * Page Objects inyectados en los tests.
@@ -11,6 +13,8 @@ import { LoginPage } from '@pages/login.page';
  */
 type Pages = {
   loginPage: LoginPage;
+  multimediaPage: MultimediaPage;
+  appShell: AppShell;
 };
 
 /**
@@ -22,6 +26,14 @@ export const GUEST_SESSION = { cookies: [], origins: [] };
 export const test = base.extend<Pages>({
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
+  },
+
+  multimediaPage: async ({ page }, use) => {
+    await use(new MultimediaPage(page));
+  },
+
+  appShell: async ({ page }, use) => {
+    await use(new AppShell(page));
   },
 });
 
