@@ -1,0 +1,21 @@
+node_modules/
+
+# Credenciales locales: se versiona .env.example, nunca el .env real
+.env
+.env.*
+!.env.example
+
+# Estado de sesión reutilizado entre tests (contiene tokens)
+.auth/
+
+# Reportes y evidencia generados por Playwright
+reports/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+*.log

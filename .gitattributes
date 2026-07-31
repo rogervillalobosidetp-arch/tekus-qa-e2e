@@ -1,0 +1,7 @@
+# Normaliza los finales de línea a LF: Prettier los exige y la suite corre
+# tanto en Windows (local) como en Linux (CI).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webm binary
+*.zip binary
