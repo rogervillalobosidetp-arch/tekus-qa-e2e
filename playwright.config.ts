@@ -16,7 +16,12 @@ export default defineConfig({
 
   // En CI un `test.only` olvidado debe romper el build, no colar tests silenciados.
   forbidOnly: env.isCI,
-  retries: env.isCI ? 1 : 0,
+
+  // Un reintento también en local. El ambiente de laboratorio presenta cortes
+  // intermitentes que afectan a varios tests a la vez (no a uno en particular),
+  // ajenos al producto y a la suite. El reintento no los oculta: Playwright
+  // marca el resultado como `flaky`, que es justo la señal que se quiere ver.
+  retries: 1,
 
   timeout: env.timeouts.test,
   expect: { timeout: env.timeouts.expect },
