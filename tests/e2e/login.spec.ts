@@ -27,16 +27,16 @@ test.describe('CP-01 — Ingreso de un usuario a la plataforma', () => {
     await expect(loginPage.usernameInput).toBeHidden();
   });
 
-  test('con contraseña incorrecta informa el error y no permite el ingreso', async ({
-    loginPage,
-    page,
-  }) => {
-    await loginPage.loginExpectingFailure(env.credentials.username, 'contraseña-incorrecta');
-
-    await expect(loginPage.errorMessage).toBeVisible();
-    await expect(page).toHaveURL(/\/login/);
-  });
-
+  /**
+   * No se valida "contraseña incorrecta sobre el usuario real".
+   *
+   * La plataforma bloquea la cuenta tras varios intentos fallidos, y `qatester`
+   * es una cuenta compartida del ambiente de laboratorio: un caso así la deja
+   * inutilizable para el resto de la suite y para cualquier otra persona que
+   * esté usando el ambiente. El rechazo de credenciales se cubre con un usuario
+   * inexistente, que ejercita el mismo camino de error sin poner en riesgo una
+   * cuenta real.
+   */
   test('con usuario inexistente informa el error y no permite el ingreso', async ({
     loginPage,
     page,

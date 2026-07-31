@@ -34,9 +34,26 @@ export class AppShell {
     return this.sidebar.locator(`a[href="${path}"]`);
   }
 
+  /**
+   * Espera a que el marco de la aplicación esté operativo.
+   *
+   * El menú lateral aparece en el DOM antes de que Angular termine de enlazar
+   * las directivas del router. Hacer clic en ese intervalo no produce ninguna
+   * navegación: el clic se pierde en silencio y el test agota su espera. Que el
+   * selector de idioma esté visible indica que el encabezado ya se inicializó.
+   */
+  async waitUntilReady(): Promise<void> {
+    await this.sidebar.waitFor({ state: 'visible' });
+    await this.localeTrigger.waitFor({ state: 'visible' });
+  }
+
   /** Navega usando el menú lateral, como lo haría una persona usuaria. */
   async navigateTo(path: string): Promise<void> {
-    await this.menuLink(path).click();
+    await this.waitUntilReady();
+
+    const link = this.menuLink(path);
+    await link.waitFor({ state: 'visible' });
+    await link.click();
   }
 
   /** Código de idioma vigente según el encabezado. */

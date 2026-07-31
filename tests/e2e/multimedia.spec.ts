@@ -58,21 +58,38 @@ test.describe('CP-02 — Módulo Multimedia', () => {
       await expect(multimediaPage.cards).toHaveCount(EXPECTED_MEDIA_COUNT);
     });
 
-    // Se recorren todas las medias para detectar desalineaciones entre tarjetas
-    // (p. ej. un peso mostrado en la tarjeta equivocada), que un único caso no vería.
-    for (const media of EXPECTED_MEDIA) {
-      test(`la media ${media.identifier} muestra su información correcta`, async ({
-        multimediaPage,
-      }) => {
+    /**
+     * Recorre todas las medias para detectar desalineaciones entre tarjetas
+     * (p. ej. el peso de una media pintado en la tarjeta de otra), que validar
+     * una sola no revelaría.
+     *
+     * Va en un único test —y no en uno por media— porque cada test implica una
+     * carga completa de la SPA, que es el costo dominante de la suite. Las
+     * aserciones `soft` conservan lo que se ganaría con tests separados: la
+     * corrida no se detiene en el primer fallo y el reporte indica exactamente
+     * qué dato de qué media está mal.
+     */
+    test('todas las medias del listado muestran su información correcta', async ({
+      multimediaPage,
+    }) => {
+      for (const media of EXPECTED_MEDIA) {
         const card = multimediaPage.cardByIdentifier(media.identifier);
 
-        await expect(card.identifier).toHaveText(media.identifier);
-        await expect(card.fileSize).toHaveText(media.fileSize);
-        await expect(card.description).toHaveText(media.description);
+        await expect
+          .soft(card.identifier, `${media.identifier}: identificador`)
+          .toHaveText(media.identifier);
+        await expect
+          .soft(card.fileSize, `${media.identifier}: peso del archivo`)
+          .toHaveText(media.fileSize);
+        await expect
+          .soft(card.description, `${media.identifier}: descripción`)
+          .toHaveText(media.description);
 
         const preview = await card.previewNaturalSize();
-        expect(preview.width, 'la previsualización no se cargó').toBeGreaterThan(0);
-      });
-    }
+        expect
+          .soft(preview.width, `${media.identifier}: la previsualización no se cargó`)
+          .toBeGreaterThan(0);
+      }
+    });
   });
 });

@@ -61,10 +61,14 @@ export const env = {
   /** Idioma en el que se ejecutan los asserts de texto de la UI. */
   locale: requiredLocale('APP_LOCALE', 'ES'),
   timeouts: {
-    expect: optionalNumber('EXPECT_TIMEOUT_MS', 10_000),
-    action: optionalNumber('ACTION_TIMEOUT_MS', 15_000),
-    navigation: optionalNumber('NAVIGATION_TIMEOUT_MS', 30_000),
-    test: optionalNumber('TEST_TIMEOUT_MS', 60_000),
+    // El ambiente de laboratorio responde de forma variable (se han medido
+    // cargas de 8s a 25s para la misma vista). Los márgenes son holgados a
+    // propósito: un timeout ajustado convierte lentitud puntual en falsos
+    // fallos, y no penaliza a los tests que pasan.
+    expect: optionalNumber('EXPECT_TIMEOUT_MS', 15_000),
+    action: optionalNumber('ACTION_TIMEOUT_MS', 20_000),
+    navigation: optionalNumber('NAVIGATION_TIMEOUT_MS', 45_000),
+    test: optionalNumber('TEST_TIMEOUT_MS', 90_000),
   },
   /** Ruta del storageState reutilizado para no repetir el login en cada test. */
   storageStatePath: '.auth/user.json',
